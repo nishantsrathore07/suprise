@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Person ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+padding:30px;
+}
+
+.container{
+max-width:420px;
+margin:auto;
+}
+
+h1{
+font-size:30px;
+margin-bottom:10px;
+}
+
+.subtitle{
+opacity:0.9;
+margin-bottom:20px;
+}
+
+.counter{
+margin-bottom:25px;
+font-size:16px;
+opacity:0.9;
+}
+
+button{
+width:100%;
+margin:8px 0;
+background:white;
+color:#ff4f81;
+border:none;
+padding:14px;
+font-size:16px;
+border-radius:30px;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+button:active{
+transform:scale(0.96);
+}
+
+#message{
+margin-top:25px;
+font-size:18px;
+min-height:60px;
+}
+
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:18px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+.footer{
+margin-top:35px;
+font-size:14px;
+opacity:0.8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1 style="line-height:1.4;">
+<span style="display:block;">Hi Beautiful Doctor !!</span>
+<span style="display:block;">Harshita ( Bubu ) ❤️</span>
+</h1>
+
+<img src="photo.jpeg" style="width:180px;border-radius:20px;margin-top:10px;box-shadow:0 10px 25px rgba(0,0,0,0.2);">
+
+<div class="subtitle">
+I made something small for you.
+<br><br>
+And I promise…  
+I'll come meet you soon in Aurangabad ❤️  
+Just wait for me a little.
+</div>
+
+<div class="counter" id="daysTogether"></div>
+
+<button onclick="randomLove()">Tap when you need love</button>
+
+<button onclick="openMsg('miss')">Open when you miss me</button>
+
+<button onclick="openMsg('sad')">Open when you feel sad</button>
+
+<button onclick="openMsg('kiss')">Open when you want a kiss</button>
+
+<button onclick="openMsg('sleep')">Open before you sleep</button>
+
+<div id="message"></div>
+
+<div class="footer">
+Made with ❤️ by someone who loves you ( Your very own Nishant )
+</div>
+
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+
+// relationship counter
+const relationshipStart = new Date("2026-01-10")
+
+function updateDays(){
+const today = new Date()
+const diff = today - relationshipStart
+const days = Math.floor(diff/(1000*60*60*24))
+
+document.getElementById("daysTogether").innerText =
+days + " days of loving you and counting ❤️"
+}
+
+updateDays()
+
+// messages
+const randomMessages=[
+"You are my favorite person.",
+"I miss you more than you know.",
+"I wish I could hug you right now.",
+"You are dangerously cute.",
+"You make my life better.",
+"I can't wait to see you again.",
+"You are my best decision."
+]
+
+const messages={
+miss:"If you're missing me, imagine me hugging you tight right now ❤️",
+sad:"Hey… everything will be okay. I'm always here for you.",
+kiss:"Sending you a forehead kiss 😘",
+sleep:"Sleep well beautiful. Dream about me tonight."
+}
+
+// start music safely
+let musicStarted=false
+
+function startMusic(){
+if(!musicStarted){
+const music=document.getElementById("music")
+music.play().catch(()=>{})
+musicStarted=true
+}
+}
+
+// button functions
+function randomLove(){
+startMusic()
+const msg=randomMessages[Math.floor(Math.random()*randomMessages.length)]
+show(msg)
+}
+
+function openMsg(type){
+startMusic()
+show(messages[type])
+}
+
+// show message
+function show(text){
+document.getElementById("message").innerHTML=text
+
+for(let i=0;i<6;i++){
+createHeart()
+}
+}
+
+// floating hearts
+function createHeart(){
+
+const heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"%"
+heart.style.fontSize=(16+Math.random()*20)+"px"
+
+document.getElementById("hearts").appendChild(heart)
+
+setTimeout(function(){
+heart.remove()
+},6000)
+
+}
+
+</script>
+
+</body>
+</html>
